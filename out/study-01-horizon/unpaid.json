@@ -1,0 +1,11 @@
+[
+  {
+    "ref_type": "invoice",
+    "ref_id": "INV-105_pharmacy-annual-maintenance_2026-02-06",
+    "amount_expected": 13061.6,
+    "age_days": 139,
+    "reason": "sent_not_paid",
+    "evidence": "Invoice INV-105 sent 2026-02-06; email 2026-05-19: Hi team, regarding the $13,061.60 pharmacy maintenance invoice covering 2023-2026: the sponsor will not authorize partial payment and is reviewing whether the 2 | slack : # Slack \u2014 #horizon-billing\n\n**Priya Anand (site billing)** \u00b7 2026-06-02\n\n> Reconciled HORIZON against the bank \u2014 everything's collected except INV-105 (pharmacy",
+    "confidence": "HIGH"
+  }
+]

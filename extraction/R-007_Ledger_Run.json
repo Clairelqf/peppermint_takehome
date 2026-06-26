@@ -1,0 +1,17 @@
+{
+  "doc_id": "R-007_Ledger_Run",
+  "source_file": "R-007_Ledger_Run.pdf",
+  "doc_type": "remittance",
+  "portal": "Ledger Run",
+  "reference": "LR-007",
+  "payment_date": "2023-10-05",
+  "payor": "Meridian Therapeutics",
+  "method": "ACH",
+  "net_paid": 11642.80,
+  "lines": [
+    {"invoice": "INV-102", "subject": "site", "gross": 11642.80, "adjustment": null, "adjustment_note": null, "paid": 11642.80}
+  ],
+  "total": 11642.80,
+  "raw_text": "LEDGER RUN\nRemittance Advice\nReference LR-007\nPayment date 2023-10-05\nPayor Meridian Therapeutics\nMethod ACH\nNet paid $11,642.80\nInvoice Subject Gross Adjustment Paid\nINV-102 site $11,642.80 $11,642.80\nTotal $11,642.80",
+  "notes": null
+}

@@ -1,0 +1,442 @@
+{
+  "study_id": "VTX-330-201",
+  "site_id": "ARP-12",
+  "investigator": "Elena Park",
+  "payment_to_remittance": [
+    {
+      "payment_id": "PL-901",
+      "remittance_ids": [
+        "R-INV-S01_Vantix_Remittance"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "PL-902",
+      "remittance_ids": [
+        "R-INV-S02_Vantix_Remittance"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "PL-001",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-004",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-006",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-010",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-002",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-012",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-005",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-007",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-003",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "PL-008",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    }
+  ],
+  "invoice_to_payment": [
+    {
+      "invoice_id": "INV-100_site-initiation-start_2025-11-15",
+      "payment_ids": [
+        "PL-901"
+      ],
+      "invoice_amount": 10842.5,
+      "amount_settled": 10842.5,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-101_irb-regulatory-submission_2025-11-15",
+      "payment_ids": [
+        "PL-902"
+      ],
+      "invoice_amount": 2940.6,
+      "amount_settled": 2940.6,
+      "status": "paid",
+      "notes": "paid in full"
+    }
+  ],
+  "invoice_to_activities": [],
+  "remittance_to_activities": [
+    {
+      "remittance_id": "R-INV-S01_Vantix_Remittance",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-100_site-initiation-start_2025-11-15",
+          "amount_allocated": 10842.5
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-INV-S02_Vantix_Remittance",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-101_irb-regulatory-submission_2025-11-15",
+          "amount_allocated": 2940.6
+        }
+      ]
+    }
+  ],
+  "activity_to_cta": [
+    {
+      "activity_id": "A-2001",
+      "cta_visit_label": "Screening",
+      "cta_amount": 685.4,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2002",
+      "cta_visit_label": "V1",
+      "cta_amount": 418.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2003",
+      "cta_visit_label": "V2",
+      "cta_amount": 842.6,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2004",
+      "cta_visit_label": "Screening",
+      "cta_amount": 685.4,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2005",
+      "cta_visit_label": "V1",
+      "cta_amount": 418.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2006",
+      "cta_visit_label": "Screening",
+      "cta_amount": 685.4,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2007",
+      "cta_visit_label": "V1",
+      "cta_amount": 418.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2008",
+      "cta_visit_label": "V2",
+      "cta_amount": 842.6,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2009",
+      "cta_visit_label": "V3",
+      "cta_amount": 523.1,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2010",
+      "cta_visit_label": "Screening",
+      "cta_amount": 685.4,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2011",
+      "cta_visit_label": "V1",
+      "cta_amount": 418.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2012",
+      "cta_visit_label": "Screening",
+      "cta_amount": 685.4,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "A-2U1",
+      "cta_visit_label": "Repeat Hematology (Blood Draw, Central Lab)",
+      "cta_amount": 112.4,
+      "match_confidence": "HIGH",
+      "notes": "unscheduled procedure billed per CTA"
+    },
+    {
+      "activity_id": "A-2U2",
+      "cta_visit_label": "Repeat Hematology (Blood Draw, Central Lab)",
+      "cta_amount": 112.4,
+      "match_confidence": "HIGH",
+      "notes": "unscheduled procedure billed per CTA"
+    },
+    {
+      "activity_id": "A-2U3",
+      "cta_visit_label": null,
+      "cta_amount": null,
+      "match_confidence": "LOW",
+      "notes": "no CTA provision for this unscheduled visit (not billable)"
+    }
+  ],
+  "entity_scope": [
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-100_site-initiation-start_2025-11-15",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-101_irb-regulatory-submission_2025-11-15",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-INV-S01_Vantix_Remittance",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-INV-S02_Vantix_Remittance",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-901",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-902",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-006",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-001",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-004",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-010",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-002",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-012",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-005",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-007",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-003",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "PL-008",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2001",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2002",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2003",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2004",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2005",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2006",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2007",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2008",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2009",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2010",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2011",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2012",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2U1",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2U2",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "A-2U3",
+      "study_id": "VTX-330-201",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    }
+  ]
+}

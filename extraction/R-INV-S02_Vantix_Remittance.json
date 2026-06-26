@@ -1,0 +1,17 @@
+{
+  "doc_id": "R-INV-S02_Vantix_Remittance",
+  "source_file": "R-INV-S02_Vantix_Remittance.pdf",
+  "doc_type": "remittance",
+  "portal": "Vantix",
+  "reference": "R-INV-S02",
+  "payment_date": "2025-12-30",
+  "payor": "Vantix Biosciences",
+  "method": "ACH",
+  "net_paid": 2940.60,
+  "lines": [
+    {"invoice": "INV-101", "subject": null, "gross": 2940.60, "adjustment": null, "adjustment_note": null, "paid": 2940.60}
+  ],
+  "total": 2940.60,
+  "raw_text": "Vantix Biosciences\nPayment Notification\nRemittance R-INV-S02\nPaid on 2025-12-30\nVia ACH\nTotal remitted $2,940.60\nInvoice Amount Paid\nINV-101 $2,940.60",
+  "notes": "Table has only Invoice and Amount Paid columns (no Subject/Gross/Adjustment). gross set equal to amount paid; no holdback shown."
+}

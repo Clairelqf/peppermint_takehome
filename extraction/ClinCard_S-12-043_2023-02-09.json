@@ -1,0 +1,12 @@
+{
+  "doc_id": "ClinCard_S-12-043_2023-02-09",
+  "source_file": "ClinCard_S-12-043_2023-02-09.pdf",
+  "doc_type": "clincard",
+  "subject_id_printed": "S-12-043",
+  "service_date": "2023-02-09",
+  "visit": "Screening Visit",
+  "amount": 61.75,
+  "card_or_ref": null,
+  "raw_text": "Greenphire ClinCard\nSubject Reimbursement Receipt\nStudy  HORIZON (MRD-204-017)\nSite  Atlas Research Partners (ARP-12)\nSubject ID  S-12-043\nVisit  Screening Visit\nVisit date  2023-02-09\nReimbursement  $61.75  (participant travel + time)\nParticipant reimbursement loaded to the subject's ClinCard. This is a subject payment, not a site charge to the sponsor.",
+  "notes": null
+}

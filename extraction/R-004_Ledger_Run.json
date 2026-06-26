@@ -1,0 +1,21 @@
+{
+  "doc_id": "R-004_Ledger_Run",
+  "source_file": "R-004_Ledger_Run.pdf",
+  "doc_type": "remittance",
+  "portal": "Ledger Run",
+  "reference": "LR-004",
+  "payment_date": "2023-01-12",
+  "payor": "Meridian Therapeutics",
+  "method": "ACH",
+  "net_paid": 9154.12,
+  "lines": [
+    {"invoice": "INV-013", "subject": "S-12-013", "gross": 2983.75, "adjustment": -298.37, "adjustment_note": "hold", "paid": 2685.38},
+    {"invoice": "INV-014", "subject": "S-12-013", "gross": 463.75, "adjustment": -46.37, "adjustment_note": "hold", "paid": 417.38},
+    {"invoice": "INV-015", "subject": "S-12-013", "gross": 756.25, "adjustment": -75.62, "adjustment_note": "hold", "paid": 680.63},
+    {"invoice": "INV-017", "subject": "S-12-017", "gross": 2983.75, "adjustment": -298.37, "adjustment_note": "hold", "paid": 2685.38},
+    {"invoice": "INV-018", "subject": "S-12-018", "gross": 2983.75, "adjustment": -298.37, "adjustment_note": "hold", "paid": 2685.38}
+  ],
+  "total": 9154.12,
+  "raw_text": "LEDGER RUN\nRemittance Advice\nReference LR-004\nPayment date 2023-01-12\nPayor Meridian Therapeutics\nMethod ACH\nNet paid $9,154.12\nInvoice Subject Gross Adjustment Paid\nINV-013 S-12-013 $2,983.75 -$298.37 hold $2,685.38\nINV-014 S-12-013 $463.75 -$46.37 hold $417.38\nINV-015 S-12-013 $756.25 -$75.62 hold $680.63\nINV-017 S-12-017 $2,983.75 -$298.37 hold $2,685.38\nINV-018 S-12-018 $2,983.75 -$298.37 hold $2,685.38\nTotal $9,154.12",
+  "notes": "All values transcribed verbatim. Printed paid rows sum to 9154.15 but the document prints Total/Net paid as $9,154.12 (3-cent document-internal rounding discrepancy); printed total kept as-is."
+}

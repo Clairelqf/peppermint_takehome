@@ -1,0 +1,24 @@
+{
+  "doc_id": "INV-017_S-12-017_2022-09-14",
+  "source_file": "INV-017_S-12-017_2022-09-14.pdf",
+  "doc_type": "invoice",
+  "invoice_number": "INV-017",
+  "invoice_date": "2022-11-14",
+  "service_date": "2022-09-14",
+  "from": "Atlas Research Partners (ARP-12)",
+  "bill_to": "Cordis Clinical",
+  "sponsor_or_payor_printed": "Meridian Therapeutics, Inc.",
+  "study_code_printed": "MRD-204-017",
+  "protocol_printed": "HORIZON",
+  "site_printed": "ARP-12",
+  "subject_id": "S-12-017",
+  "kind": "visit",
+  "lines": [
+    {"description": "Screening Visit (incl. Ultrasound) — procedures", "amount": 2387.00},
+    {"description": "Overhead @ 25%", "amount": 596.75}
+  ],
+  "total": 2983.75,
+  "terms": "Net 30",
+  "raw_text": "INVOICE\nAtlas Research Partners (ARP-12) → Meridian Therapeutics, Inc.\nStudy: HORIZON (MRD-204-017)\nInvoice # INV-017\nInvoice date 2022-11-14\nService date 2022-09-14\nBill to Cordis Clinical\nFor Subject S-12-017\nDescription Amount\nScreening Visit (incl. Ultrasound) — procedures $2,387.00\nOverhead @ 25% $596.75\nTOTAL DUE $2,983.75\nRemit to Atlas Research Partners. Terms: Net 30.",
+  "notes": null
+}

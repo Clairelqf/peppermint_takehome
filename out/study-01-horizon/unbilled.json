@@ -1,0 +1,58 @@
+[
+  {
+    "subject_id": "S-12-037",
+    "proposed_visit_label": "Screening+TVU",
+    "estimated_amount": 2983.75,
+    "cta_basis": "Screening+TVU CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit (incl. Ultrasound) on 2023-01-25 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-039",
+    "proposed_visit_label": "Screening+TVU",
+    "estimated_amount": 2983.75,
+    "cta_basis": "Screening+TVU CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit (incl. Ultrasound) on 2023-02-01 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-040",
+    "proposed_visit_label": "Screening+TVU",
+    "estimated_amount": 2983.75,
+    "cta_basis": "Screening+TVU CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit (incl. Ultrasound) on 2023-02-03 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-040",
+    "proposed_visit_label": "DXA",
+    "estimated_amount": 1373.75,
+    "cta_basis": "DXA CTA billed amount",
+    "evidence": "RealTime CTMS log: DXA Scan on 2023-02-20 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-041",
+    "proposed_visit_label": "Screening+TVU",
+    "estimated_amount": 2983.75,
+    "cta_basis": "Screening+TVU CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit (incl. Ultrasound) on 2023-02-02 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-042",
+    "proposed_visit_label": "Screening",
+    "estimated_amount": 2153.13,
+    "cta_basis": "Screening CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit on 2023-02-08 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  },
+  {
+    "subject_id": "S-12-043",
+    "proposed_visit_label": "Screening",
+    "estimated_amount": 2153.13,
+    "cta_basis": "Screening CTA billed amount",
+    "evidence": "RealTime CTMS log: Screening Visit on 2023-02-09 (status Complete); no site invoice found; corroborated by ClinCard subject-payment receipt",
+    "confidence": "HIGH"
+  }
+]

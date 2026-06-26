@@ -1,0 +1,23 @@
+{
+  "doc_id": "INV-001_S-03-001_2026-02-04",
+  "source_file": "INV-001_S-03-001_2026-02-04.pdf",
+  "doc_type": "invoice",
+  "invoice_number": "INV-001",
+  "invoice_date": "2026-02-10",
+  "service_date": "2026-02-04",
+  "from": "Atlas Research Partners (ARP-03)",
+  "bill_to": "Calyx Pharma",
+  "sponsor_or_payor_printed": "Calyx Pharma",
+  "study_code_printed": "CLX-115-300",
+  "protocol_printed": "NORTHSTAR",
+  "site_printed": "ARP-03",
+  "subject_id": "S-03-001",
+  "kind": "visit",
+  "lines": [
+    {"description": "Screening Visit", "amount": 742.30}
+  ],
+  "total": 742.30,
+  "terms": "Net 30",
+  "raw_text": "Statement of Charges\nProvider  Atlas Research Partners (ARP-03)\nPayer  Calyx Pharma\nStudy / Protocol  NORTHSTAR (CLX-115-300)\nReference #  INV-001\nInvoice date  2026-02-10\nService date  2026-02-04\nRe  Subject S-03-001\nItem  Charge\nScreening Visit  $742.30\nBalance Due  $742.30\nNet 30. Remit to Atlas Research Partners.",
+  "notes": null
+}

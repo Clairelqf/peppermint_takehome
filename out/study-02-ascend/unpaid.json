@@ -1,0 +1,20 @@
+[
+  {
+    "ref_type": "autopay",
+    "ref_id": "AP-009",
+    "amount_expected": 523.1,
+    "age_days": 66,
+    "reason": "autopay_no_deposit",
+    "evidence": "S-33-003 V3 autopay authorized 2026-04-20; email 2026-04-28: Hi team \u2014 reconciling the eClinicalGPS autopay register against our bank feed, two visit autopays show as issued but never deposited: S-33-003 V3 (~$523, ~4/20)",
+    "confidence": "HIGH"
+  },
+  {
+    "ref_type": "autopay",
+    "ref_id": "AP-011",
+    "amount_expected": 418.75,
+    "age_days": 115,
+    "reason": "autopay_no_deposit",
+    "evidence": "S-33-004 V1 autopay authorized 2026-03-02; email 2026-04-28: Hi team \u2014 reconciling the eClinicalGPS autopay register against our bank feed, two visit autopays show as issued but never deposited: S-33-003 V3 (~$523, ~4/20)",
+    "confidence": "HIGH"
+  }
+]

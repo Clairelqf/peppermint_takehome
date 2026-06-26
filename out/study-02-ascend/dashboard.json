@@ -1,0 +1,12 @@
+{
+  "study_id": "VTX-330-201",
+  "site_id": "ARP-12",
+  "investigator": "Elena Park",
+  "total_billed": 21093.4,
+  "total_collected": 20093.7,
+  "outstanding_ar": 941.85,
+  "holdback_withheld": 0.0,
+  "unbilled_estimate": 224.8,
+  "exceptions_count": 1,
+  "avg_days_to_payment": 45.0
+}

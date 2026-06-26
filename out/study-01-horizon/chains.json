@@ -1,0 +1,1203 @@
+{
+  "study_id": "MRD-204-017",
+  "site_id": "ARP-12",
+  "investigator": "Elena Park",
+  "payment_to_remittance": [
+    {
+      "payment_id": "BT-002",
+      "remittance_ids": [
+        "R-002_Cordis_Payment_Advice"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-005",
+      "remittance_ids": [],
+      "notes": "no remittance advice; settled via register/autopay (ref n/a)"
+    },
+    {
+      "payment_id": "BT-001",
+      "remittance_ids": [
+        "R-001_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-003",
+      "remittance_ids": [
+        "R-003_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-011",
+      "remittance_ids": [
+        "R-011_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-004",
+      "remittance_ids": [
+        "R-004_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-010",
+      "remittance_ids": [
+        "R-010_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-007",
+      "remittance_ids": [
+        "R-007_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-006",
+      "remittance_ids": [
+        "R-006_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-009",
+      "remittance_ids": [
+        "R-009_Ledger_Run"
+      ],
+      "notes": null
+    },
+    {
+      "payment_id": "BT-008",
+      "remittance_ids": [
+        "R-008_Ledger_Run"
+      ],
+      "notes": null
+    }
+  ],
+  "invoice_to_payment": [
+    {
+      "invoice_id": "INV-001_S-12-001_2022-05-07",
+      "payment_ids": [
+        "BT-001"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-002_S-12-002_2022-05-11",
+      "payment_ids": [
+        "BT-002"
+      ],
+      "invoice_amount": 2153.13,
+      "amount_settled": 1937.82,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 1937.82 = 2153.13 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-003_S-12-003_2022-05-21",
+      "payment_ids": [
+        "BT-001"
+      ],
+      "invoice_amount": 830.63,
+      "amount_settled": 747.57,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 747.57 = 830.63 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-004_S-12-004_2022-05-24",
+      "payment_ids": [
+        "BT-001"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-005_S-12-005_2022-06-07",
+      "payment_ids": [
+        "BT-003"
+      ],
+      "invoice_amount": 2335.63,
+      "amount_settled": 2102.07,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2102.07 = 2335.63 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-009_S-12-009_2022-06-17",
+      "payment_ids": [
+        "BT-003"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-010_S-12-010_2022-06-17",
+      "payment_ids": [
+        "BT-003"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-012_S-12-012_2022-07-07",
+      "payment_ids": [
+        "BT-003"
+      ],
+      "invoice_amount": 2153.13,
+      "amount_settled": 1937.82,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 1937.82 = 2153.13 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-013_S-12-013_2022-07-07",
+      "payment_ids": [
+        "BT-004"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-014_S-12-013_2022-09-20",
+      "payment_ids": [
+        "BT-004"
+      ],
+      "invoice_amount": 463.75,
+      "amount_settled": 417.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 417.38 = 463.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-015_S-12-013_2022-10-13",
+      "payment_ids": [
+        "BT-004"
+      ],
+      "invoice_amount": 756.25,
+      "amount_settled": 680.63,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 680.63 = 756.25 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-017_S-12-017_2022-09-14",
+      "payment_ids": [
+        "BT-004"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-018_S-12-018_2022-09-20",
+      "payment_ids": [
+        "BT-004"
+      ],
+      "invoice_amount": 2983.75,
+      "amount_settled": 2685.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2685.38 = 2983.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-021_S-12-021_2022-08-30",
+      "payment_ids": [
+        "BT-011"
+      ],
+      "invoice_amount": 2335.63,
+      "amount_settled": 2102.07,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 2102.07 = 2335.63 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-100_site-start-up_2022-02-06",
+      "payment_ids": [
+        "BT-005"
+      ],
+      "invoice_amount": 14317.5,
+      "amount_settled": 14317.5,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-101_admin-fees-2022_2023-03-30",
+      "payment_ids": [
+        "BT-006"
+      ],
+      "invoice_amount": 2438.9,
+      "amount_settled": 2438.9,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-102_advertising-patient-recruitment_2023-06-12",
+      "payment_ids": [
+        "BT-007"
+      ],
+      "invoice_amount": 11642.8,
+      "amount_settled": 11642.8,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-103_admin-fees-2023_2023-03-30",
+      "payment_ids": [
+        "BT-006"
+      ],
+      "invoice_amount": 2569.2,
+      "amount_settled": 2569.2,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-104_admin-fees-2026_2026-01-29",
+      "payment_ids": [
+        "BT-008"
+      ],
+      "invoice_amount": 1284.6,
+      "amount_settled": 1284.6,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-105_pharmacy-annual-maintenance_2026-02-06",
+      "payment_ids": [],
+      "invoice_amount": 13061.6,
+      "amount_settled": 0.0,
+      "status": "unpaid",
+      "notes": "no remittance and no matching bank deposit"
+    },
+    {
+      "invoice_id": "INV-302_pre-screen-chart_2025-09-23",
+      "payment_ids": [
+        "BT-009"
+      ],
+      "invoice_amount": 3382.4,
+      "amount_settled": 3382.4,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-303_ediary-completion-193_2025-09-23",
+      "payment_ids": [
+        "BT-009"
+      ],
+      "invoice_amount": 16134.8,
+      "amount_settled": 16134.8,
+      "status": "paid",
+      "notes": "paid in full"
+    },
+    {
+      "invoice_id": "INV-D003_S-12-003_2022-06-25",
+      "payment_ids": [
+        "BT-001"
+      ],
+      "invoice_amount": 1373.75,
+      "amount_settled": 1236.38,
+      "status": "paid",
+      "notes": "10% CTA holdback withheld; 1236.38 = 1373.75 x 0.90 (paid in full per terms)"
+    },
+    {
+      "invoice_id": "INV-D020_dry-ice-shipping_2023-04-01",
+      "payment_ids": [
+        "BT-010"
+      ],
+      "invoice_amount": 308.34,
+      "amount_settled": 308.34,
+      "status": "paid",
+      "notes": "paid in full"
+    }
+  ],
+  "invoice_to_activities": [
+    {
+      "invoice_id": "INV-001_S-12-001_2022-05-07",
+      "activity_ids": [
+        "S-12-001|2022-05-07|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-002_S-12-002_2022-05-11",
+      "activity_ids": [
+        "S-12-002|2022-05-11|Screening_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-003_S-12-003_2022-05-21",
+      "activity_ids": [
+        "S-12-003|2022-05-21|Ultrasound_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-004_S-12-004_2022-05-24",
+      "activity_ids": [
+        "S-12-004|2022-05-24|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-005_S-12-005_2022-06-07",
+      "activity_ids": [
+        "S-12-005|2022-06-07|Imaging_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-009_S-12-009_2022-06-17",
+      "activity_ids": [
+        "S-12-009|2022-06-17|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-010_S-12-010_2022-06-17",
+      "activity_ids": [
+        "S-12-010|2022-06-17|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-012_S-12-012_2022-07-07",
+      "activity_ids": [
+        "S-12-012|2022-07-07|Screening_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-013_S-12-013_2022-07-07",
+      "activity_ids": [
+        "S-12-013|2022-07-07|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-014_S-12-013_2022-09-20",
+      "activity_ids": [
+        "S-12-013|2022-09-20|Unscheduled_Lab_Draw"
+      ]
+    },
+    {
+      "invoice_id": "INV-015_S-12-013_2022-10-13",
+      "activity_ids": [
+        "S-12-013|2022-10-13|Unscheduled_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-017_S-12-017_2022-09-14",
+      "activity_ids": [
+        "S-12-017|2022-09-14|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-018_S-12-018_2022-09-20",
+      "activity_ids": [
+        "S-12-018|2022-09-20|Screening_Visit_incl_Ultrasound"
+      ]
+    },
+    {
+      "invoice_id": "INV-021_S-12-021_2022-08-30",
+      "activity_ids": [
+        "S-12-021|2022-08-30|Imaging_Visit"
+      ]
+    },
+    {
+      "invoice_id": "INV-D003_S-12-003_2022-06-25",
+      "activity_ids": [
+        "S-12-003|2022-06-25|DXA_Scan"
+      ]
+    }
+  ],
+  "remittance_to_activities": [
+    {
+      "remittance_id": "R-001_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": "S-12-001|2022-05-07|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-001_S-12-001_2022-05-07",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-003|2022-05-21|Ultrasound_Visit",
+          "invoice_id": "INV-003_S-12-003_2022-05-21",
+          "amount_allocated": 747.57
+        },
+        {
+          "activity_id": "S-12-004|2022-05-24|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-004_S-12-004_2022-05-24",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-003|2022-06-25|DXA_Scan",
+          "invoice_id": "INV-D003_S-12-003_2022-06-25",
+          "amount_allocated": 1236.38
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-002_Cordis_Payment_Advice",
+      "lines": [
+        {
+          "activity_id": "S-12-002|2022-05-11|Screening_Visit",
+          "invoice_id": "INV-002_S-12-002_2022-05-11",
+          "amount_allocated": 1937.82
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-003_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": "S-12-005|2022-06-07|Imaging_Visit",
+          "invoice_id": "INV-005_S-12-005_2022-06-07",
+          "amount_allocated": 2102.07
+        },
+        {
+          "activity_id": "S-12-009|2022-06-17|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-009_S-12-009_2022-06-17",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-010|2022-06-17|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-010_S-12-010_2022-06-17",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-012|2022-07-07|Screening_Visit",
+          "invoice_id": "INV-012_S-12-012_2022-07-07",
+          "amount_allocated": 1937.82
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-004_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": "S-12-013|2022-07-07|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-013_S-12-013_2022-07-07",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-013|2022-09-20|Unscheduled_Lab_Draw",
+          "invoice_id": "INV-014_S-12-013_2022-09-20",
+          "amount_allocated": 417.38
+        },
+        {
+          "activity_id": "S-12-013|2022-10-13|Unscheduled_Visit",
+          "invoice_id": "INV-015_S-12-013_2022-10-13",
+          "amount_allocated": 680.63
+        },
+        {
+          "activity_id": "S-12-017|2022-09-14|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-017_S-12-017_2022-09-14",
+          "amount_allocated": 2685.38
+        },
+        {
+          "activity_id": "S-12-018|2022-09-20|Screening_Visit_incl_Ultrasound",
+          "invoice_id": "INV-018_S-12-018_2022-09-20",
+          "amount_allocated": 2685.38
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-011_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": "S-12-021|2022-08-30|Imaging_Visit",
+          "invoice_id": "INV-021_S-12-021_2022-08-30",
+          "amount_allocated": 2102.07
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-006_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-101_admin-fees-2022_2023-03-30",
+          "amount_allocated": 2438.9
+        },
+        {
+          "activity_id": null,
+          "invoice_id": "INV-103_admin-fees-2023_2023-03-30",
+          "amount_allocated": 2569.2
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-007_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-102_advertising-patient-recruitment_2023-06-12",
+          "amount_allocated": 11642.8
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-008_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-104_admin-fees-2026_2026-01-29",
+          "amount_allocated": 1284.6
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-009_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-302_pre-screen-chart_2025-09-23",
+          "amount_allocated": 3382.4
+        },
+        {
+          "activity_id": null,
+          "invoice_id": "INV-303_ediary-completion-193_2025-09-23",
+          "amount_allocated": 16134.8
+        }
+      ]
+    },
+    {
+      "remittance_id": "R-010_Ledger_Run",
+      "lines": [
+        {
+          "activity_id": null,
+          "invoice_id": "INV-D020_dry-ice-shipping_2023-04-01",
+          "amount_allocated": 308.34
+        }
+      ]
+    }
+  ],
+  "activity_to_cta": [
+    {
+      "activity_id": "S-12-001|2022-05-07|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-002|2022-05-11|Screening_Visit",
+      "cta_visit_label": "Screening",
+      "cta_amount": 2153.13,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-003|2022-05-21|Ultrasound_Visit",
+      "cta_visit_label": "TVU",
+      "cta_amount": 830.63,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-003|2022-06-25|DXA_Scan",
+      "cta_visit_label": "DXA",
+      "cta_amount": 1373.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-004|2022-05-24|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-005|2022-06-07|Imaging_Visit",
+      "cta_visit_label": "Imaging",
+      "cta_amount": 2335.63,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-009|2022-06-17|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-010|2022-06-17|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-012|2022-07-07|Screening_Visit",
+      "cta_visit_label": "Screening",
+      "cta_amount": 2153.13,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-013|2022-07-07|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-013|2022-09-20|Unscheduled_Lab_Draw",
+      "cta_visit_label": "UnschLab",
+      "cta_amount": 463.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-013|2022-10-13|Unscheduled_Visit",
+      "cta_visit_label": "UnschVisit",
+      "cta_amount": 756.25,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-017|2022-09-14|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-018|2022-09-20|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-021|2022-08-30|Imaging_Visit",
+      "cta_visit_label": "Imaging",
+      "cta_amount": 2335.63,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-037|2023-01-25|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-039|2023-02-01|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-040|2023-02-03|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-040|2023-02-20|DXA_Scan",
+      "cta_visit_label": "DXA",
+      "cta_amount": 1373.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-041|2023-02-02|Screening_Visit_incl_Ultrasound",
+      "cta_visit_label": "Screening+TVU",
+      "cta_amount": 2983.75,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-042|2023-02-08|Screening_Visit",
+      "cta_visit_label": "Screening",
+      "cta_amount": 2153.13,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    },
+    {
+      "activity_id": "S-12-043|2023-02-09|Screening_Visit",
+      "cta_visit_label": "Screening",
+      "cta_amount": 2153.13,
+      "match_confidence": "HIGH",
+      "notes": "exact CTA visit match (synonym)"
+    }
+  ],
+  "entity_scope": [
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-001_S-12-001_2022-05-07",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-002_S-12-002_2022-05-11",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-003_S-12-003_2022-05-21",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-004_S-12-004_2022-05-24",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-005_S-12-005_2022-06-07",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-009_S-12-009_2022-06-17",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-010_S-12-010_2022-06-17",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-012_S-12-012_2022-07-07",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-013_S-12-013_2022-07-07",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-014_S-12-013_2022-09-20",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-015_S-12-013_2022-10-13",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-017_S-12-017_2022-09-14",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-018_S-12-018_2022-09-20",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-021_S-12-021_2022-08-30",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-100_site-start-up_2022-02-06",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-101_admin-fees-2022_2023-03-30",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-102_advertising-patient-recruitment_2023-06-12",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-103_admin-fees-2023_2023-03-30",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-104_admin-fees-2026_2026-01-29",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-105_pharmacy-annual-maintenance_2026-02-06",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-302_pre-screen-chart_2025-09-23",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-303_ediary-completion-193_2025-09-23",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-D003_S-12-003_2022-06-25",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "invoice",
+      "entity_id": "INV-D020_dry-ice-shipping_2023-04-01",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-001_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-002_Cordis_Payment_Advice",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-003_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-004_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-006_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-007_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-008_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-009_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-010_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "remittance",
+      "entity_id": "R-011_Ledger_Run",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-001",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-002",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-003",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-004",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-006",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-007",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-008",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-009",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-010",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-011",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "payment",
+      "entity_id": "BT-005",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-001|2022-05-07|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-002|2022-05-11|Screening_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-003|2022-05-21|Ultrasound_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-003|2022-06-25|DXA_Scan",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-004|2022-05-24|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-005|2022-06-07|Imaging_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-009|2022-06-17|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-010|2022-06-17|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-012|2022-07-07|Screening_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-013|2022-07-07|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-013|2022-09-20|Unscheduled_Lab_Draw",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-013|2022-10-13|Unscheduled_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-017|2022-09-14|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-018|2022-09-20|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-021|2022-08-30|Imaging_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-037|2023-01-25|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-039|2023-02-01|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-040|2023-02-03|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-040|2023-02-20|DXA_Scan",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-041|2023-02-02|Screening_Visit_incl_Ultrasound",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-042|2023-02-08|Screening_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    },
+    {
+      "entity_type": "activity",
+      "entity_id": "S-12-043|2023-02-09|Screening_Visit",
+      "study_id": "MRD-204-017",
+      "site_id": "ARP-12",
+      "investigator": "Elena Park"
+    }
+  ]
+}

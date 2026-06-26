@@ -1,0 +1,20 @@
+{
+  "doc_id": "R-N01_Ramp",
+  "source_file": "R-N01_Ramp.pdf",
+  "doc_type": "remittance",
+  "portal": "Ramp",
+  "reference": "RMP-N01",
+  "payment_date": "2026-04-05",
+  "payor": "Calyx Pharma",
+  "method": "CARD",
+  "net_paid": 2521.80,
+  "lines": [
+    {"invoice": "INV-001", "subject": null, "gross": 742.30, "adjustment": null, "adjustment_note": null, "paid": 742.30},
+    {"invoice": "INV-002", "subject": null, "gross": 518.60, "adjustment": null, "adjustment_note": null, "paid": 518.60},
+    {"invoice": "INV-003", "subject": null, "gross": 742.30, "adjustment": null, "adjustment_note": null, "paid": 742.30},
+    {"invoice": "INV-004", "subject": null, "gross": 518.60, "adjustment": null, "adjustment_note": null, "paid": 518.60}
+  ],
+  "total": 2521.80,
+  "raw_text": "ramp\nBill Pay · Payment Confirmation\nFrom Calyx Pharma Paid to Atlas Research Partners\nAmount $2,521.80 Date 2026-04-05 Method CARD\nConfirmation RMP-N01\nInvoice Amount\nINV-001 $742.30\nINV-002 $518.60\nINV-003 $742.30\nINV-004 $518.60\nTotal $2,521.80",
+  "notes": "Ramp confirmation. Reference is the Confirmation id RMP-N01. From Calyx Pharma (payor) paid to Atlas Research Partners. Table has only Invoice and Amount columns; gross set equal to amount paid."
+}

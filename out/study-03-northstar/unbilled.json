@@ -1,0 +1,10 @@
+[
+  {
+    "subject_id": "S-03-002",
+    "proposed_visit_label": "Visit 2",
+    "estimated_amount": 463.75,
+    "cta_basis": "Visit 2 CTA billed amount",
+    "evidence": "ClinicalConductor CTMS log: Visit 2 on 2026-04-15 (status Completed); no site invoice found",
+    "confidence": "MEDIUM"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "doc_id": "CTA_CLX-115-300",
+  "source_file": "CTA_CLX-115-300.pdf",
+  "doc_type": "cta",
+  "study_code": "CLX-115-300",
+  "protocol": "NORTHSTAR",
+  "sponsor": "Calyx Pharma",
+  "cro": null,
+  "site": "ARP-03",
+  "investigator": "Dana Whitfield",
+  "effective_date": "2025-12-01",
+  "rules": {
+    "holdback_pct": 0,
+    "overhead_pct": 0,
+    "payment_terms": "Net 30",
+    "screen_failure": null,
+    "unscheduled": null,
+    "caps": [],
+    "notes": "Per-visit billing at the contracted amount; site fees invoiced directly. Net 30. No holdback, no overhead."
+  },
+  "visit_budget": [
+    {"visit_label": "Screening Visit", "contracted": 742.30, "billed": 742.30},
+    {"visit_label": "Visit 1", "contracted": 518.60, "billed": 518.60},
+    {"visit_label": "Visit 2", "contracted": 463.75, "billed": 463.75},
+    {"visit_label": "Visit 3", "contracted": 451.20, "billed": 451.20}
+  ],
+  "procedure_grid": [],
+  "site_fees": [
+    {"name": "Site Start-up", "amount": 6284.50, "cadence": "one-time"}
+  ],
+  "raw_text": "Calyx Pharma · NORTHSTAR (CLX-115-300). Budget Exhibit — Site ARP-03, PI Dana Whitfield, effective 2025-12-01. Line Item | Category | Amount: Screening Visit | Per visit | 742.30; Visit 1 | Per visit | 518.60; Visit 2 | Per visit | 463.75; Visit 3 | Per visit | 451.20; Site Start-up | Site fee | 6284.50. Terms: Per-visit billing at the contracted amount; site fees invoiced directly. Net 30. No holdback, no overhead."
+}

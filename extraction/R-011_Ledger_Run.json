@@ -1,0 +1,17 @@
+{
+  "doc_id": "R-011_Ledger_Run",
+  "source_file": "R-011_Ledger_Run.pdf",
+  "doc_type": "remittance",
+  "portal": "Ledger Run",
+  "reference": "LR-011",
+  "payment_date": "2022-12-05",
+  "payor": "Meridian Therapeutics",
+  "method": "ACH",
+  "net_paid": 2102.07,
+  "lines": [
+    {"invoice": "INV-021", "subject": "S-12-021", "gross": 2335.63, "adjustment": -233.56, "adjustment_note": "hold", "paid": 2102.07}
+  ],
+  "total": 2102.07,
+  "raw_text": "LEDGER RUN\nRemittance Advice\nReference LR-011\nPayment date 2022-12-05\nPayor Meridian Therapeutics\nMethod ACH\nNet paid $2,102.07\nInvoice Subject Gross Adjustment Paid\nINV-021 S-12-021 $2,335.63 -$233.56 hold $2,102.07\nTotal $2,102.07",
+  "notes": null
+}

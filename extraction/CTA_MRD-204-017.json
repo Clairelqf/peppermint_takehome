@@ -1,0 +1,42 @@
+{
+  "doc_id": "CTA_MRD-204-017",
+  "source_file": "CTA_MRD-204-017.pdf",
+  "doc_type": "cta",
+  "study_code": "MRD-204-017",
+  "protocol": "HORIZON",
+  "sponsor": "Meridian Therapeutics, Inc.",
+  "cro": "Cordis Clinical",
+  "site": "ARP-12",
+  "investigator": "Elena Park",
+  "effective_date": "2021-12-03",
+  "rules": {
+    "holdback_pct": 10,
+    "overhead_pct": 25,
+    "payment_terms": "Net 30",
+    "screen_failure": "Screen failures reimbursed for actual procedures performed up to the screening total.",
+    "unscheduled": "Unscheduled visits billable per the UnschLab / UnschVisit budget lines (procedure level + 25% overhead).",
+    "caps": [
+      {"item": "Pre-screen Chart Review", "cap_amount": 3000.0, "note": "Capped at $3,000 per Amendment 1 (2022-11-23)."}
+    ],
+    "notes": "Subject visits billed at procedure level plus 25% overhead. Sponsor withholds 10% of each visit-cost payment per Article A-2 (released at study close). A visit invoice settled at 90% of face is paid in full per terms. Site-cost invoices carry no overhead and no holdback. Net 30 from invoice receipt."
+  },
+  "visit_budget": [
+    {"visit_label": "Screening+TVU", "contracted": 2387.00, "billed": 2983.75},
+    {"visit_label": "Screening", "contracted": 1722.50, "billed": 2153.13},
+    {"visit_label": "DXA", "contracted": 1099.00, "billed": 1373.75},
+    {"visit_label": "TVU", "contracted": 664.50, "billed": 830.63},
+    {"visit_label": "Imaging", "contracted": 1868.50, "billed": 2335.63},
+    {"visit_label": "UnschLab", "contracted": 371.00, "billed": 463.75},
+    {"visit_label": "UnschVisit", "contracted": 605.00, "billed": 756.25}
+  ],
+  "procedure_grid": [],
+  "site_fees": [
+    {"name": "Site Start-up", "amount": 14317.50, "cadence": "one-time"},
+    {"name": "Administrative Fee", "amount": 1284.60, "cadence": "annual"},
+    {"name": "Pharmacy Annual Maintenance", "amount": 3265.40, "cadence": "annual"},
+    {"name": "Advertising / Patient Recruitment", "amount": 11642.80, "cadence": "as incurred"},
+    {"name": "Pre-screen Chart Review", "amount": 52.85, "cadence": "per subject", "cap_amount": 3000.0},
+    {"name": "eDiary Completion", "amount": 83.60, "cadence": "per cycle"}
+  ],
+  "raw_text": "Clinical Trial Agreement — Budget & Payment Terms. Meridian Therapeutics, Inc. · Protocol HORIZON (MRD-204-017). Site: Atlas Research Partners (ARP-12), Houston, TX · Principal Investigator: Elena Park. Effective date 2021-12-03. Payment terms Net 30 days. Holdback 10% withheld per Article A-2. Overhead 25% on subject visits. Exhibit B — Visit / Procedure Budget (Visit/Line | Contracted | Billed (+OH)): Screening+TVU 2387.00 2983.75; Screening 1722.50 2153.13; DXA 1099.00 1373.75; TVU 664.50 830.63; Imaging 1868.50 2335.63; UnschLab 371.00 463.75; UnschVisit 605.00 756.25. Exhibit C — Site Fees (Fee | Amount | Cadence): Site Start-up 14317.50 one-time; Administrative Fee 1284.60 annual; Pharmacy Annual Maintenance 3265.40 annual; Advertising / Patient Recruitment 11642.80 as incurred; Pre-screen Chart Review (cap $3,000.00) 52.85 per subject; eDiary Completion 83.60 per cycle. Billing Rules: Subject visits billed at procedure level plus 25% overhead. Sponsor withholds 10% of each visit-cost payment per Article A-2 (released at study close). A visit invoice settled at 90% of face is paid in full per terms. Site-cost invoices carry no overhead and no holdback. Screen failures: reimbursed for actual procedures performed up to the screening total. Pre-screen chart review capped at $3,000 (Amendment 1). Net 30 from invoice receipt. Amendments: Amendment 1 (2022-11-23): Chart-review reimbursement added, capped at $3,000."
+}

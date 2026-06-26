@@ -1,0 +1,23 @@
+{
+  "doc_id": "INV-100_site-initiation-start_2025-11-15",
+  "source_file": "INV-100_site-initiation-start_2025-11-15.pdf",
+  "doc_type": "invoice",
+  "invoice_number": "INV-100",
+  "invoice_date": "2025-11-15",
+  "service_date": "2025-11-15",
+  "from": "Atlas Research Partners",
+  "bill_to": "Vantix Biosciences",
+  "sponsor_or_payor_printed": null,
+  "study_code_printed": "VTX-330-201",
+  "protocol_printed": "ASCEND",
+  "site_printed": null,
+  "subject_id": null,
+  "kind": "site_fee",
+  "lines": [
+    {"description": "Site Initiation / Start-up", "qty": 1, "unit_price": 10842.50, "amount": 10842.50}
+  ],
+  "total": 10842.50,
+  "terms": "Net 45",
+  "notes": "Header: Atlas Research Partners, Clinical Research Billing Dept. TAX INVOICE. 'For' field = Site Cost. Subtotal $10,842.50. Amount Due $10,842.50. No site code printed on document.",
+  "raw_text": "Atlas Research Partners\nClinical Research Billing Dept.\nTAX INVOICE\nNo. INV-100\nDate: 2025-11-15\nBill To  Vantix Biosciences\nProtocol  ASCEND (VTX-330-201)\nService Date  2025-11-15\nFor  Site Cost\nDescription | Qty | Unit Price | Amount\nSite Initiation / Start-up | 1 | $10,842.50 | $10,842.50\nSubtotal  $10,842.50\nAmount Due  $10,842.50\nTerms: Net 45. Please remit to Atlas Research Partners."
+}

@@ -1,0 +1,38 @@
+{
+  "doc_id": "CTA_VTX-330-201",
+  "source_file": "CTA_VTX-330-201.pdf",
+  "doc_type": "cta",
+  "study_code": "VTX-330-201",
+  "protocol": "ASCEND",
+  "sponsor": "Vantix Biosciences",
+  "cro": null,
+  "site": "ARP-12",
+  "investigator": "Elena Park",
+  "effective_date": "2025-11-01",
+  "rules": {
+    "holdback_pct": 0,
+    "overhead_pct": 0,
+    "payment_terms": "Net 45",
+    "screen_failure": null,
+    "unscheduled": "Unscheduled procedures (e.g. repeat labs) are billed per procedure performed and are NOT auto-paid; they must be invoiced separately. Repeat Hematology (Blood Draw, Central Lab) billed at $112.40.",
+    "caps": [],
+    "autopay": true,
+    "autopay_portal": "eClinicalGPS",
+    "notes": "Per-visit payments are auto-paid through eClinicalGPS at the contracted visit amount; no site invoice is raised for scheduled visits. Unscheduled procedures billed per procedure performed, NOT auto-paid. Site fees (start-up, IRB) are invoiced directly. Net 45. No holdback, no overhead."
+  },
+  "visit_budget": [
+    {"visit_label": "Screening", "contracted": 685.40, "billed": 685.40},
+    {"visit_label": "V1", "contracted": 418.75, "billed": 418.75},
+    {"visit_label": "V2", "contracted": 842.60, "billed": 842.60},
+    {"visit_label": "V3", "contracted": 523.10, "billed": 523.10},
+    {"visit_label": "V4", "contracted": 471.50, "billed": 471.50}
+  ],
+  "procedure_grid": [
+    {"visit": "Unscheduled", "procedure": "Repeat Hematology (Blood Draw, Central Lab)", "amount": 112.40}
+  ],
+  "site_fees": [
+    {"name": "Site Initiation / Start-up", "amount": 8000.00, "cadence": "one-time"},
+    {"name": "IRB / Regulatory Submission", "amount": 3500.00, "cadence": "one-time"}
+  ],
+  "raw_text": "VANTIX BIOSCIENCES. Investigator Payment Schedule — Protocol ASCEND (VTX-330-201). Site ARP-12 · PI Elena Park · Effective 2025-11-01. Schedule A — Per-Visit Payments (Visit | Payment USD): Screening 685.40; V1 418.75; V2 842.60; V3 523.10; V4 471.50. Schedule B — Site Fees (Fee | Amount | Cadence): Site Initiation / Start-up 8000.00 one-time; IRB / Regulatory Submission 3500.00 one-time. Payment Terms: Per-visit payments are auto-paid through eClinicalGPS at the contracted visit amount; no site invoice is raised for scheduled visits. Unscheduled procedures (e.g. repeat labs) are billed per procedure performed and are NOT auto-paid — they must be invoiced separately. Site fees (start-up, IRB) are invoiced directly. Net 45. No holdback, no overhead. Unscheduled procedures are billed per procedure performed — e.g. Repeat Hematology (Blood Draw, Central Lab) at $112.40."
+}

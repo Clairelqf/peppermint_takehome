@@ -1,0 +1,18 @@
+[
+  {
+    "subject_id": "S-33-001",
+    "proposed_visit_label": "Repeat Hematology (Blood Draw, Central Lab)",
+    "estimated_amount": 112.4,
+    "cta_basis": "Repeat Hematology (Blood Draw, Central Lab) CTA billed amount",
+    "evidence": "CRIO CTMS log: UNSCH Repeat Hematology on 2026-03-15 (status Completed); no site invoice found",
+    "confidence": "MEDIUM"
+  },
+  {
+    "subject_id": "S-33-003",
+    "proposed_visit_label": "Repeat Hematology (Blood Draw, Central Lab)",
+    "estimated_amount": 112.4,
+    "cta_basis": "Repeat Hematology (Blood Draw, Central Lab) CTA billed amount",
+    "evidence": "CRIO CTMS log: Unsch Repeat Hematology on 2026-02-28 (status Completed); no site invoice found",
+    "confidence": "MEDIUM"
+  }
+]

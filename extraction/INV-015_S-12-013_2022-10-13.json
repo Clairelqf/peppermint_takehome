@@ -1,0 +1,24 @@
+{
+  "doc_id": "INV-015_S-12-013_2022-10-13",
+  "source_file": "INV-015_S-12-013_2022-10-13.pdf",
+  "doc_type": "invoice",
+  "invoice_number": "INV-015",
+  "invoice_date": "2023-01-12",
+  "service_date": "2022-10-13",
+  "from": "Atlas Research Partners (ARP-12)",
+  "bill_to": "Cordis Clinical",
+  "sponsor_or_payor_printed": "Meridian Therapeutics, Inc.",
+  "study_code_printed": "MRD-204-017",
+  "protocol_printed": "HORIZON",
+  "site_printed": "ARP-12",
+  "subject_id": "S-12-013",
+  "kind": "visit",
+  "lines": [
+    {"description": "Unscheduled Visit — procedures", "amount": 605.00},
+    {"description": "Overhead @ 25%", "amount": 151.25}
+  ],
+  "total": 756.25,
+  "terms": "Net 30",
+  "raw_text": "INVOICE\nAtlas Research Partners (ARP-12) → Meridian Therapeutics, Inc.\nStudy: HORIZON (MRD-204-017)\nInvoice # INV-015\nInvoice date 2023-01-12\nService date 2022-10-13\nBill to Cordis Clinical\nFor Subject S-12-013\nDescription Amount\nUnscheduled Visit — procedures $605.00\nOverhead @ 25% $151.25\nTOTAL DUE $756.25\nRemit to Atlas Research Partners. Terms: Net 30.",
+  "notes": null
+}

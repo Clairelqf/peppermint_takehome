@@ -1,0 +1,18 @@
+{
+  "doc_id": "R-009_Ledger_Run",
+  "source_file": "R-009_Ledger_Run.pdf",
+  "doc_type": "remittance",
+  "portal": "Ledger Run",
+  "reference": "LR-009",
+  "payment_date": "2025-12-12",
+  "payor": "Meridian Therapeutics",
+  "method": "WIRE",
+  "net_paid": 19517.20,
+  "lines": [
+    {"invoice": "INV-302", "subject": "site", "gross": 3382.40, "adjustment": null, "adjustment_note": null, "paid": 3382.40},
+    {"invoice": "INV-303", "subject": "site", "gross": 16134.80, "adjustment": null, "adjustment_note": null, "paid": 16134.80}
+  ],
+  "total": 19517.20,
+  "raw_text": "LEDGER RUN\nRemittance Advice\nReference LR-009\nPayment date 2025-12-12\nPayor Meridian Therapeutics\nMethod WIRE\nNet paid $19,517.20\nInvoice Subject Gross Adjustment Paid\nINV-302 site $3,382.40 $3,382.40\nINV-303 site $16,134.80 $16,134.80\nTotal $19,517.20",
+  "notes": null
+}

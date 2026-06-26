@@ -1,0 +1,23 @@
+{
+  "doc_id": "INV-100_site-start-up_2025-12-12",
+  "source_file": "INV-100_site-start-up_2025-12-12.pdf",
+  "doc_type": "invoice",
+  "invoice_number": "INV-100",
+  "invoice_date": "2025-12-12",
+  "service_date": "2025-12-10",
+  "from": "Atlas Research Partners (ARP-03)",
+  "bill_to": null,
+  "sponsor_or_payor_printed": "Calyx Pharma",
+  "study_code_printed": "CLX-115-300",
+  "protocol_printed": "NORTHSTAR",
+  "site_printed": "ARP-03",
+  "subject_id": null,
+  "kind": "site_fee",
+  "lines": [
+    {"description": "Site Start-up", "amount": 6284.50}
+  ],
+  "total": 6284.50,
+  "terms": "Net 30",
+  "notes": "Document titled 'Statement of Charges'. Fields use Provider/Payer/Reference # labels (Provider = Atlas Research Partners (ARP-03); Payer = Calyx Pharma; Reference # = INV-100). No explicit 'Bill to' field present; bill_to set to null. 'Re' field = Site cost. Charge column labeled 'Charge'; Balance Due $6,284.50.",
+  "raw_text": "Statement of Charges\nProvider  Atlas Research Partners (ARP-03)\nPayer  Calyx Pharma\nStudy / Protocol  NORTHSTAR (CLX-115-300)\nReference #  INV-100\nInvoice date  2025-12-12\nService date  2025-12-10\nRe  Site cost\nItem | Charge\nSite Start-up | $6,284.50\nBalance Due  $6,284.50\nNet 30. Remit to Atlas Research Partners."
+}

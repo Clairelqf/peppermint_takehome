@@ -1,0 +1,28 @@
+# Optional scaffolding. You do NOT have to use this — SQLite, flat files, or any stack is fine.
+# It gives you a Postgres to use as a store and runs a hello-world service so you can start on the
+# problem, not the plumbing. Switch `build:` to the language you want.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: recon
+      POSTGRES_DB: recon
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    # The reconciliation service (pure-stdlib Python; the bundled Postgres is optional and unused —
+    # the store is SQLite, rebuilt from the committed extraction cache on every reconcile).
+    build: .
+    environment:
+      DATA_DIR: /documents
+      OUT_DIR: /out
+    volumes:
+      - ./documents:/documents:ro   # the one flat pile of documents (read-only)
+      - ./out:/out                  # the four canonical answer files are written here
+    ports: ["8080:8080"]
+    # After `docker compose up`:  curl localhost:8080/reconcile   -> writes out/<study>/*.json

@@ -1,0 +1,17 @@
+{
+  "doc_id": "R-002_Cordis_Payment_Advice",
+  "source_file": "R-002_Cordis_Payment_Advice.pdf",
+  "doc_type": "remittance",
+  "portal": "Cordis",
+  "reference": "R-002",
+  "payment_date": "2022-07-05",
+  "payor": "Cordis Clinical",
+  "method": "ACH",
+  "net_paid": 1937.82,
+  "lines": [
+    {"invoice": "INV-002", "subject": "S-12-002", "gross": 2153.13, "adjustment": -215.31, "adjustment_note": "hold", "paid": 1937.82}
+  ],
+  "total": 1937.82,
+  "raw_text": "CORDIS CLINICAL\nInvestigator Payments · Payment Advice\nAdvice # R-002\nPayment date 2022-07-05\nMethod ACH\nNet paid $1,937.82\nInvoice Subject Gross Withholding (10%) Net Paid\nINV-002 S-12-002 $2,153.13 -$215.31 $1,937.82\nTotal $1,937.82\nPer CTA Article A-2, 10% of each visit payment is withheld and released at study close. Net reflects payment in full per terms.",
+  "notes": "Adjustment column is labeled 'Withholding (10%)' on this advice; treated as 'hold' (CTA holdback) per schema. Payor not explicitly printed; advice issued by Cordis Clinical (the CRO/portal)."
+}
