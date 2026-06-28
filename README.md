@@ -5,13 +5,16 @@ Ingests the flat `documents/` pile, classifies every document to the right
 resolves the **six match-chains**, and exposes the reconciliation as a queryable HTTP API plus four
 canonical answer files per study.
 
-Self-check: **10/10 public-sample checks pass**, all four files structurally valid for all three studies.
+Self-check: **10/10 public-sample checks pass**, all four files structurally valid for all three
+studies, and every study's dashboard **ties out** (`billed = collected + outstanding + holdback +
+cash exceptions`).
 
 ```bash
 make reconcile     # build the store from the extraction cache, resolve chains, write out/<study>/*.json
+make validate      # prove the books balance: dashboard tie-out + bank-feed audit (exits non-zero on imbalance)
 make run           # serve the reconciliation API on :8080
 make selfcheck     # validate out/ + score against the public sample (10/10)
-make test          # unit tests, one per hard case (11 tests)
+make test          # unit tests, one per hard case + invariants (18 tests)
 # or, containerized:
 docker compose up --build     # then:  curl localhost:8080/reconcile
 ```
@@ -39,8 +42,10 @@ is completely fine"; some invoices are scanned images). So the pipeline has a ha
   remittances, ClinCards), produced once by a vision model and **committed to the repo**. This makes
   `make reconcile` fully reproducible offline. Every dollar amount was transcribed verbatim and
   cross-checked (e.g. each invoice total equals its CTA `Billed (+OH)` line).
-- **`service/`** is the real code: a relational model + a generic matching engine. The only
-  tenant-specific data it carries is the cast of three trials and a small visit-name synonym table.
+- **`service/`** is the real code: a relational model + a generic matching engine. The engine names
+  no study, no CTMS, and no portal — every tenant/vendor specific (the cast of trials, the CTMS/portal
+  column maps, the visit-name synonyms) is declarative data in `config.py`. A **fourth study or
+  vendor is a config entry, not an engine change** (see *Extensibility* below).
 
 This split is the honest one: the un-graded part (parsing) is cached; the graded part (model +
 matching) is deterministic code you can read, test, and re-run.
@@ -71,7 +76,23 @@ exception, unbilled, unpaid, dashboard   ← the derived products
 ```
 
 `emit.py` builds the four answer objects from these tables; `serve.py` answers HTTP queries from the
-same builders, so the files and the live service can never disagree.
+same builders, so the files and the live service can never disagree; `validate.py` runs the tie-out
+and bank-feed invariants over the same store.
+
+## Extensibility — a fourth vendor without touching the engine
+
+The assignment stresses that each study uses a different CTMS/portal with a different column layout.
+All of that lives as **declarative adapters in `config.py`**, and the ingest/reconcile code iterates
+them generically — no per-vendor branches:
+
+- `CTMS_ADAPTERS` — file name + column map (`subject`/`visit`/`date`/`status`/`procedure`) per CTMS.
+- `PORTAL_ADAPTERS`, `AUTOPAY_ADAPTERS` — same idea for bill-pay and autopay registers.
+- `VISIT_SYNONYMS` — free-text visit-name → CTA label, per study (with `__HEMA__`/`__NONE__` sentinels
+  the engine understands).
+
+Onboarding a fourth CTMS is a single new `CTMS_ADAPTERS` entry — proven by a unit test that loads a
+brand-new vendor export through `load_ctms()` with only a config addition. Adding a study is one entry
+in `STUDIES` (payor/portal aliases, subject prefix) plus its CTA in the extraction cache.
 
 ## How the six chains are resolved (`service/reconcile.py`)
 
@@ -112,6 +133,41 @@ is penalized). A holdback is neither; a wrong-amount autopay is an exception onl
 $685.40 Vantix deposit (`PL-N2`) and the stale 2023 Calyx deposit are recognized as **noise** and
 excluded from collections — which is precisely what lets AP-006 resolve to the $627.55 deposit.
 
+## Validation — the books must balance (`service/validate.py`, `make validate`)
+
+The reconciliation is only trustworthy if it *closes*. Two invariants run after every reconcile
+(also exposed at `GET /validate` and asserted in the test suite):
+
+- **Dashboard tie-out.** Per study: `total_billed = total_collected + outstanding_ar +
+  holdback_withheld + cash_exceptions`. Exceptions are split into **cash** (a wrong-amount autopay
+  leaves a gap equal to its shortfall — counted here) and **compliance** (a cap breach on an invoice
+  paid in full moves no extra cash — *not* counted), so the identity is exact. ASCEND's $57.85 gap is
+  exactly the AP-006 shortfall; HORIZON and NORTHSTAR close to $0. Any unexplained residual fails the
+  build instead of shipping silently.
+- **Bank-feed audit.** Every positive deposit that scopes to a study by payor must reconcile to an
+  invoice or autopay. The leftovers are surfaced and classified — `duplicate` (`PL-N2`, the second
+  $685.40 Vantix deposit on 2026-01-15), `stale` (the 2023 Calyx $4,200, no live obligation), or
+  `unexplained` (zero today). This is the automated form of "go through the bank-feed amounts that
+  don't match the scheduled autopay."
+
+```
+$ make validate
+  [✓] MRD-204-017  billed 98428.29 = collected 82037.94 + AR 13061.60 + holdback 3328.75 + exc 0.00
+  [✓] VTX-330-201  billed 21093.40 = collected 20093.70 + AR  941.85 + holdback    0.00 + exc 57.85
+  [✓] CLX-115-300  billed  8806.30 = collected  8806.30 + AR     0.00 + holdback    0.00 + exc 0.00
+  [duplicate ] PL-N2  2026-01-15   685.40  VANTIX BIOSCIENCES
+  [stale     ] BT-N2  2023-06-30  4200.00  Calyx Pharma
+  VALIDATION: PASS — 3/3 studies balanced, 2 deposit(s) flagged (0 unexplained)
+```
+
+**Robustness of the matching.** Deposit selection is deterministic — closest date on/after the
+obligation, ties broken by `txn_id` — so duplicate amounts on near dates resolve the same way every
+run and the surplus is left for the audit, never silently absorbed into collections. Wrong-amount
+autopays are caught from the **bank feed itself** (an off-schedule payor deposit near the visit, not
+matching any scheduled amount but within band of this visit's price), with the comms as corroboration
+rather than the sole signal — so the detection survives a study whose anomaly isn't spelled out in an
+email.
+
 ## Classification (`service/classify.py`)
 
 Each entity is scoped by a weighted vote over independent content signals:
@@ -148,10 +204,12 @@ corroborated pay-chain. Filenames are never trusted.
 - **Live extraction path**: a `service/extract/` adapter that calls a vision model when
   `ANTHROPIC_API_KEY` is set and writes the same cache, so new documents flow in without manual steps
   (the deterministic engine is unchanged).
-- **Confidence-scored review queue**: surface MEDIUM/LOW matches and unmatched deposits for a human.
+- **Confidence-scored review queue**: build on the existing bank-feed audit + MEDIUM/LOW match
+  surfacing into a triage UI — the `unexplained` deposit bucket and any `partial`/MEDIUM rows become a
+  human's worklist.
 - **Holdback-release tracking** (released at study close) and partial-payment schedules.
-- **Property tests** over the matching invariants (every settled dollar traces to a billed item) and a
-  schema migration story as new CTMS/portal vendors arrive.
+- **More invariants**: the tie-out and bank-audit are in; next is a per-dollar trace (every settled
+  dollar maps to exactly one billed item) and a schema-migration story as new vendors arrive.
 
 ## Time spent
 
@@ -161,9 +219,12 @@ About a focused day end-to-end: ~2 h extraction + verification, ~3 h data model 
 ## Layout
 
 ```
-service/      schema.sql · config.py · db.py · ingest.py · classify.py · reconcile.py · emit.py · serve.py · cli.py · pipeline.py
+service/      schema.sql · config.py · db.py · ingest.py · classify.py · reconcile.py · emit.py · validate.py · serve.py · cli.py · pipeline.py
 extraction/   committed normalized JSON cache (one file per source PDF) + _SCHEMA.md
-tests/        test_reconcile.py (one assertion per hard case)
+tests/        test_reconcile.py (one assertion per hard case + tie-out / bank-audit / vendor invariants)
 out/          the four canonical answer files per study (produced by `make reconcile`)
 PLAN.md       the working plan + self-review
 ```
+
+`config.py` carries all tenant/vendor data (studies, CTMS/portal/autopay adapters, visit synonyms,
+exception taxonomy); `validate.py` holds the tie-out + bank-feed invariants.

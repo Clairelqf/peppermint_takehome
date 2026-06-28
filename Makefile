@@ -1,9 +1,13 @@
 # Reconciliation service — convenience targets.
-.PHONY: reconcile run selfcheck test up clean
+.PHONY: reconcile validate run selfcheck test up clean
 
 # Build the store from the extraction cache, resolve the chains, and write out/<study>/*.json.
 reconcile:
 	python3 -m service.cli --reconcile
+
+# Prove the books balance: dashboard tie-out + bank-feed audit. Exits non-zero on any imbalance.
+validate:
+	python3 -m service.cli --validate
 
 # Serve the reconciliation as a queryable HTTP API on :8080.
 run:

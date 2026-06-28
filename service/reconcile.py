@@ -1,7 +1,9 @@
 """The reconciliation engine: resolve the six match-chains and the three derived products.
 
-This is the graded core. It is generic over the three tenants; the only tenant-specific data is the
-visit-name synonym table (the assignment calls out "free-text visit naming" as something to handle).
+This is the graded core, and it is fully generic over the tenants and vendors: it names no study, no
+CTMS, and no portal. All tenant/vendor specifics — the cast of trials, the CTMS/portal column maps,
+and the free-text visit-name synonyms — are declarative data in config.py, so a fourth study or
+vendor is onboarded there without touching this engine.
 
 Order matters: remittances bind to bank deposits first, then invoices settle (via remittance lines or
 a direct bank match), then autopays reconcile against the *remaining* deposits, using the comms to
@@ -12,32 +14,9 @@ import os
 import re
 
 from . import config
-from .config import MONEY_TOL
+from .config import MONEY_TOL, HIGH, MEDIUM, LOW, EXC_CAP_BREACH, EXC_WRONG_AMOUNT_AUTOPAY
 
 TODAY = os.environ.get("RECON_TODAY", "2026-06-25")
-
-# Free-text CTMS visit name -> CTA visit label, per study. Anything not listed falls back to exact
-# then fuzzy token matching, so unseen names still resolve.
-SYNONYMS = {
-    "MRD-204-017": {
-        "screening visit (incl. ultrasound)": "Screening+TVU",
-        "screening visit": "Screening",
-        "ultrasound visit": "TVU",
-        "dxa scan": "DXA",
-        "imaging visit": "Imaging",
-        "unscheduled lab draw": "UnschLab",
-        "unscheduled visit": "UnschVisit",
-    },
-    "VTX-330-201": {
-        "screening": "Screening", "v1": "V1", "v2": "V2", "v3": "V3", "v4": "V4",
-        "unsch repeat hematology": "__HEMA__", "unscheduled repeat hematology": "__HEMA__",
-        "repeat hematology": "__HEMA__", "[ad hoc] unscheduled visit": "__NONE__",
-    },
-    "CLX-115-300": {
-        "screening visit": "Screening Visit", "visit 1": "Visit 1",
-        "visit 2": "Visit 2", "visit 3": "Visit 3",
-    },
-}
 
 
 def money(x):
@@ -71,24 +50,24 @@ def match_cta(conn, study_id, raw_visit):
     lines = _cta_lines(conn, study_id)
     by_label = {_norm(l["visit_label"]): l for l in lines}
     key = _norm(raw_visit)
-    syn = SYNONYMS.get(study_id, {})
+    syn = config.VISIT_SYNONYMS.get(study_id, {})
 
     target = syn.get(key)
     if target == "__NONE__":
-        return None, None, None, "LOW", "no CTA provision for this unscheduled visit (not billable)"
+        return None, None, None, LOW, "no CTA provision for this unscheduled visit (not billable)"
     if target == "__HEMA__":
         proc = next((l for l in lines if l["kind"] == "procedure"), None)
         if proc:
-            return proc, proc["visit_label"], proc["billed"], "HIGH", "unscheduled procedure billed per CTA"
+            return proc, proc["visit_label"], proc["billed"], HIGH, "unscheduled procedure billed per CTA"
     if target:
         l = by_label.get(_norm(target))
         if l:
-            return l, l["visit_label"], l["billed"], "HIGH", "exact CTA visit match (synonym)"
+            return l, l["visit_label"], l["billed"], HIGH, "exact CTA visit match (synonym)"
 
     # exact label match
     if key in by_label:
         l = by_label[key]
-        return l, l["visit_label"], l["billed"], "HIGH", "exact CTA visit match"
+        return l, l["visit_label"], l["billed"], HIGH, "exact CTA visit match"
 
     # fuzzy token overlap
     toks = set(re.findall(r"[a-z0-9]+", key))
@@ -101,8 +80,8 @@ def match_cta(conn, study_id, raw_visit):
         if j > best_score:
             best, best_score = l, j
     if best and best_score >= 0.5:
-        return best, best["visit_label"], best["billed"], "MEDIUM", f"fuzzy visit match ({best_score:.2f})"
-    return None, None, None, "LOW", "no CTA line matched"
+        return best, best["visit_label"], best["billed"], MEDIUM, f"fuzzy visit match ({best_score:.2f})"
+    return None, None, None, LOW, "no CTA line matched"
 
 
 def resolve_activity_cta(conn):
@@ -134,7 +113,12 @@ def link_invoice_activities(conn):
 
 # ---------------------------------------------------------------- chain 1: payment -> remittance
 def _find_deposit(conn, study_id, amount, on_or_after=None, used=None):
-    """An unmatched positive bank deposit of `amount` (within tol), optionally dated >= on_or_after."""
+    """The unmatched positive bank deposit of `amount` (within tol) closest on/after `on_or_after`.
+
+    Ties on date are broken by txn_id so the choice is deterministic — important when duplicate
+    amounts land on the same day (e.g. two $685.40 Vantix deposits on 2026-01-15): the engine always
+    consumes the same one and leaves the duplicate for the bank-feed audit to flag, run to run.
+    """
     rows = conn.execute("SELECT * FROM bank_txn WHERE amount>0 AND matched=0").fetchall()
     best = None
     for t in rows:
@@ -144,9 +128,36 @@ def _find_deposit(conn, study_id, amount, on_or_after=None, used=None):
             continue
         if on_or_after and (days_between(on_or_after, t["txn_date"]) or 0) < -3:
             continue  # deposit can't meaningfully precede the obligation
-        if best is None or t["txn_date"] < best["txn_date"]:
+        if best is None or (t["txn_date"], t["txn_id"]) < (best["txn_date"], best["txn_id"]):
             best = t
     return best
+
+
+def _find_offschedule_deposit(conn, study, ap, scheduled_amounts, window=45, band=0.30):
+    """A wrong-amount autopay caught from the bank feed alone (no comm needed): an unmatched deposit
+    from this study's payor, dated within `window` days after the visit, whose amount matches NO
+    scheduled autopay (so we never poach another visit's payment) yet is within `band` of THIS
+    visit's scheduled price — i.e. the same visit, paid short or over. Comms still take precedence;
+    this is the fallback the reviewer asked for ("go through bank-feed amounts that don't match the
+    scheduled autopay")."""
+    sched = ap["scheduled_amount"] or 0
+    aliases = (study.get("payor_aliases") or []) + (study.get("portals") or [])
+    best = None
+    for t in conn.execute("SELECT * FROM bank_txn WHERE amount>0 AND matched=0").fetchall():
+        name = (t["name"] or "").lower()
+        if not any(a in name for a in aliases):
+            continue
+        amt = round(t["amount"], 2)
+        if any(approx(amt, s) for s in scheduled_amounts):
+            continue  # an on-schedule deposit belongs to some visit, not a wrong-amount payment
+        d = days_between(ap["service_date"], t["txn_date"])
+        if d is None or d < -3 or d > window:
+            continue
+        if sched and abs(amt - sched) > band * sched:
+            continue  # too far from this visit's price to plausibly be the same visit
+        if best is None or (d, t["txn_id"]) < (best[0], best[1]["txn_id"]):
+            best = (d, t)
+    return best[1] if best else None
 
 
 def _ensure_payment(conn, txn, study_id, portal_ref=None):
@@ -273,7 +284,9 @@ def reconcile_autopays(conn):
             continue
         sid = study["study_id"]
         unpaid_pairs, wrong = _autopay_comm_signals(conn, sid)
-        aps = conn.execute("SELECT * FROM autopay WHERE study_id=? ORDER BY service_date", (sid,)).fetchall()
+        # Stable order (service_date, autopay_id) so duplicate-amount matching is reproducible.
+        aps = conn.execute("SELECT * FROM autopay WHERE study_id=? ORDER BY service_date, autopay_id", (sid,)).fetchall()
+        scheduled_amounts = {round(a["scheduled_amount"], 2) for a in aps}
 
         # 1) comm-resolved anomalies first (they bind the wrong-amount deposit and exclude unpaid ones)
         pending = []
@@ -292,13 +305,21 @@ def reconcile_autopays(conn):
             else:
                 pending.append(ap)
 
-        # 2) remaining autopays: exact-amount deposit dated on/after the visit, greedy by service date
+        # 2) remaining autopays: exact-amount deposit, closest date on/after the visit
         for ap in pending:
             dep = _find_deposit(conn, sid, ap["scheduled_amount"], on_or_after=ap["service_date"])
             if dep:
                 _ensure_payment(conn, dep, sid)
                 conn.execute("UPDATE autopay SET state='paid', deposited_amount=?, deposit_txn_id=? WHERE autopay_id=?",
                              (money(ap["scheduled_amount"]), dep["txn_id"], ap["autopay_id"]))
+                continue
+            # 3) no exact deposit — is there an off-schedule payor deposit nearby? (wrong amount, from
+            #    the bank feed, even without a comm). Otherwise the autopay never landed → unpaid.
+            dep = _find_offschedule_deposit(conn, study, ap, scheduled_amounts)
+            if dep:
+                _ensure_payment(conn, dep, sid)
+                conn.execute("UPDATE autopay SET state='wrong_amount', deposited_amount=?, deposit_txn_id=? WHERE autopay_id=?",
+                             (money(dep["amount"]), dep["txn_id"], ap["autopay_id"]))
             else:
                 conn.execute("UPDATE autopay SET state='unpaid' WHERE autopay_id=?", (ap["autopay_id"],))
 
@@ -313,11 +334,14 @@ def detect_exceptions(conn):
         descs = " ".join(d["description"].lower() for d in
                          conn.execute("SELECT description FROM invoice_line WHERE invoice_id=?", (inv["invoice_id"],)))
         for cap in caps:
-            kw = re.findall(r"[a-z]+", cap["visit_label"].lower())
-            if any(w in text or w in descs for w in kw if len(w) > 3) and inv["face_amount"] > cap["cap_amount"] + MONEY_TOL:
+            sig = [w for w in re.findall(r"[a-z]+", cap["visit_label"].lower()) if len(w) > 3]
+            hits = sum(1 for w in set(sig) if w in text or w in descs)
+            # require a multi-token overlap so a single common word ("review") can't misfire a cap
+            matched = hits >= min(2, len(sig)) and hits > 0
+            if matched and inv["face_amount"] > cap["cap_amount"] + MONEY_TOL:
                 conn.execute(
                     "INSERT INTO exception(study_id,kind,ref_type,ref_id,detail,amount) VALUES(?,?,?,?,?,?)",
-                    (inv["study_id"], "cap_breach", "invoice", inv["invoice_id"],
+                    (inv["study_id"], EXC_CAP_BREACH, "invoice", inv["invoice_id"],
                      f"{cap['visit_label']} billed {money(inv['face_amount'])} vs cap {money(cap['cap_amount'])} "
                      f"(over by {money(inv['face_amount'] - cap['cap_amount'])})", money(inv["face_amount"] - cap["cap_amount"])))
 
@@ -326,7 +350,7 @@ def detect_exceptions(conn):
         short = (ap["scheduled_amount"] or 0) - (ap["deposited_amount"] or 0)
         conn.execute(
             "INSERT INTO exception(study_id,kind,ref_type,ref_id,detail,amount) VALUES(?,?,?,?,?,?)",
-            (ap["study_id"], "wrong_amount_autopay", "autopay", ap["autopay_id"],
+            (ap["study_id"], EXC_WRONG_AMOUNT_AUTOPAY, "autopay", ap["autopay_id"],
              f"{ap['subject_id']} {ap['visit_label']} deposited {money(ap['deposited_amount'])} vs scheduled "
              f"{money(ap['scheduled_amount'])} (short {money(short)})", money(short)))
 
@@ -357,7 +381,7 @@ def detect_unbilled(conn):
             " VALUES(?,?,?,?,?,?,?)",
             (a["study_id"], a["subject_id"], ac["cta_visit_label"], ac["cta_amount"],
              f"{ac['cta_visit_label']} CTA billed amount", evidence,
-             "HIGH" if corroborated else "MEDIUM"))
+             HIGH if corroborated else MEDIUM))
 
 
 # ---------------------------------------------------------------- unpaid product
@@ -371,25 +395,30 @@ def _comm_evidence(conn, study_id, *needles):
 
 
 def detect_unpaid(conn):
+    # Confidence is HIGH when a comm thread independently corroborates the non-payment, MEDIUM when
+    # the only evidence is the absence of a matching deposit (a true but single-source signal).
     for ip in conn.execute("SELECT cip.*, i.invoice_date, i.printed_number, i.subject_id "
                            "FROM chain_invoice_payment cip JOIN invoice i ON i.invoice_id=cip.invoice_id "
                            "WHERE cip.status='unpaid'").fetchall():
-        ev = _comm_evidence(conn, ip["study_id"], ip["printed_number"]) or "no remittance and no matching bank deposit"
+        comm = _comm_evidence(conn, ip["study_id"], ip["printed_number"])
+        ev = comm or "no remittance and no matching bank deposit"
         conn.execute(
             "INSERT INTO unpaid(study_id,ref_type,ref_id,amount_expected,age_days,reason,evidence,confidence)"
             " VALUES(?,?,?,?,?,?,?,?)",
             (ip["study_id"], "invoice", ip["invoice_id"], money(ip["invoice_amount"]),
              days_between(ip["invoice_date"], TODAY), "sent_not_paid",
-             f"Invoice {ip['printed_number']} sent {ip['invoice_date']}; " + ev, "HIGH"))
+             f"Invoice {ip['printed_number']} sent {ip['invoice_date']}; " + ev, HIGH if comm else MEDIUM))
 
     for ap in conn.execute("SELECT * FROM autopay WHERE state='unpaid'").fetchall():
-        ev = _comm_evidence(conn, ap["study_id"], ap["subject_id"]) or "authorized in autopay register but no matching bank deposit"
+        comm = _comm_evidence(conn, ap["study_id"], ap["subject_id"])
+        ev = comm or "authorized in autopay register but no matching bank deposit"
         conn.execute(
             "INSERT INTO unpaid(study_id,ref_type,ref_id,amount_expected,age_days,reason,evidence,confidence)"
             " VALUES(?,?,?,?,?,?,?,?)",
             (ap["study_id"], "autopay", ap["autopay_id"], money(ap["scheduled_amount"]),
              days_between(ap["service_date"], TODAY), "autopay_no_deposit",
-             f"{ap['subject_id']} {ap['visit_label']} autopay authorized {ap['service_date']}; " + ev, "HIGH"))
+             f"{ap['subject_id']} {ap['visit_label']} autopay authorized {ap['service_date']}; " + ev,
+             HIGH if comm else MEDIUM))
 
 
 # ---------------------------------------------------------------- entity scope (chain 6) + dashboard

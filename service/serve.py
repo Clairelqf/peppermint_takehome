@@ -2,6 +2,7 @@
 
   GET /healthz                       -> ok
   GET /reconcile                     -> rebuild store + write out/, return per-study summary
+  GET /validate                      -> dashboard tie-out + bank-feed audit (the invariants)
   GET /studies                       -> list studies + dashboards
   GET /studies/<slug>/chains         -> the six match-chains
   GET /studies/<slug>/dashboard      -> dashboard
@@ -13,7 +14,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from . import pipeline, emit
+from . import pipeline, emit, validate
 from .config import BY_SLUG, STUDIES
 
 _CONN = None
@@ -47,6 +48,9 @@ class Handler(BaseHTTPRequestHandler):
             _CONN = c
             return self._send(200, {"status": "done", "studies": slugs,
                                     "dashboards": [emit.dashboard(c, s["study_id"]) for s in STUDIES]})
+
+        if path == "/validate":
+            return self._send(200, validate.validate_all(conn()))
 
         if path == "/studies":
             return self._send(200, [emit.dashboard(conn(), s["study_id"]) for s in STUDIES])

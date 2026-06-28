@@ -58,6 +58,24 @@ def load_ctas(conn):
                 " VALUES(?,?,?,?,?,?,?,?)",
                 (f"{s['study_id']}:CTA:proc:{_slug(p['procedure'])}", s["study_id"], p["procedure"],
                  "procedure", p.get("amount"), p.get("amount"), None, None))
+        # Caps can be declared in rules.caps[] independently of the site-fee grid. Apply each onto the
+        # line it names (idempotent when the fee already carries the cap); create a dedicated cap line
+        # if nothing matches, so a cap that is NOT a site fee is still enforced. (hard case: CTA caps)
+        for cap in rules.get("caps", []):
+            item, cap_amt = cap.get("item"), cap.get("cap_amount")
+            if not item or cap_amt is None:
+                continue
+            existing = conn.execute(
+                "SELECT id FROM cta_line WHERE study_id=? AND lower(visit_label)=lower(?)",
+                (s["study_id"], item)).fetchone()
+            if existing:
+                conn.execute("UPDATE cta_line SET cap_amount=? WHERE id=?", (cap_amt, existing["id"]))
+            else:
+                conn.execute(
+                    "INSERT INTO cta_line(id,study_id,visit_label,kind,contracted,billed,cadence,cap_amount)"
+                    " VALUES(?,?,?,?,?,?,?,?)",
+                    (f"{s['study_id']}:CTA:cap:{_slug(item)}", s["study_id"], item,
+                     "cap", None, None, None, cap_amt))
         conn.execute("INSERT INTO document(doc_id,source_file,doc_type,study_id,scope_confidence,scope_reason)"
                      " VALUES(?,?,?,?,?,?)",
                      (cta["doc_id"], cta["source_file"], "cta", s["study_id"], "HIGH", "CTA names its study"))
@@ -141,41 +159,40 @@ def _add_activity(conn, aid, subject, raw_visit, service_date, source, status, u
 
 
 def load_ctms(conn):
-    rt = DATA_DIR / "realtime_visit_log.csv"
-    if rt.exists():
-        for r in _read_csv(rt):
-            subj, visit, date = r["SubjectID"], r["VisitName"], r["VisitDate"]
-            unsched = "unsch" in visit.lower()
-            _add_activity(conn, f"{subj}|{date}|{_slug(visit)}", subj, visit, date,
-                          "RealTime", r.get("VisitStatus"), unsched)
-
-    crio = DATA_DIR / "crio_activities.csv"
-    if crio.exists():
-        for r in _read_csv(crio):
-            subj, visit, date = r["patient_id"], r["visit_name"].strip(), r["service_date"]
-            unsched = r.get("category", "").upper() == "UNSCHEDULED" or "unsch" in visit.lower() or "ad hoc" in visit.lower()
-            _add_activity(conn, r["activity_ref"], subj, visit, date, "CRIO",
-                          "Completed", unsched, procedure=r.get("activity_name", "").strip())
-
-    cc = DATA_DIR / "clinical_conductor_visits.csv"
-    if cc.exists():
-        for r in _read_csv(cc):
-            subj, visit, date = r["Subject"], r["ProtocolVisit"], r["VisitDate"]
-            _add_activity(conn, f"{subj}|{date}|{_slug(visit)}", subj, visit, date,
-                          "ClinicalConductor", r.get("Status"), "unsch" in visit.lower())
+    """Generic CTMS loader driven by config.CTMS_ADAPTERS — one branch per vendor lives as data,
+    so a fourth CTMS export is onboarded by adding an adapter, not by editing this function."""
+    for ad in config.CTMS_ADAPTERS:
+        path = DATA_DIR / ad["file"]
+        if not path.exists():
+            continue
+        cols = ad["cols"]
+        for r in _read_csv(path):
+            subj = r[cols["subject"]]
+            visit = (r[cols["visit"]] or "").strip()
+            date = r[cols["date"]]
+            status = ad["status_const"] if "status_const" in ad else r.get(cols.get("status", ""))
+            procedure = (r.get(cols["procedure"], "") or "").strip() if "procedure" in cols else None
+            category = r.get(ad["unscheduled_category"], "") if "unscheduled_category" in ad else ""
+            unsched = "unsch" in visit.lower() or "ad hoc" in visit.lower() or (category or "").upper() == "UNSCHEDULED"
+            aid = r[ad["id_col"]] if "id_col" in ad else \
+                ad["id_template"].format(subject=subj, date=date, visit_slug=_slug(visit))
+            _add_activity(conn, aid, subj, visit, date, ad["source"], status, unsched, procedure=procedure)
 
 
 # ---------------------------------------------------------------- autopay register
 def load_autopay(conn):
-    p = DATA_DIR / "eclinicalgps_autopay_register.csv"
-    if not p.exists():
-        return
-    for r in _read_csv(p):
-        conn.execute(
-            "INSERT INTO autopay(autopay_id,study_id,subject_id,visit_label,service_date,scheduled_amount,status)"
-            " VALUES(?,?,?,?,?,?,?)",
-            (r["AutopayID"], None, r["SubjectID"], r["Visit"], r["ServiceDate"],
-             float(r["ScheduledAmount"]), r.get("Status")))
+    """Generic autopay-register loader driven by config.AUTOPAY_ADAPTERS."""
+    for ad in config.AUTOPAY_ADAPTERS:
+        path = DATA_DIR / ad["file"]
+        if not path.exists():
+            continue
+        c = ad["cols"]
+        for r in _read_csv(path):
+            conn.execute(
+                "INSERT INTO autopay(autopay_id,study_id,subject_id,visit_label,service_date,scheduled_amount,status)"
+                " VALUES(?,?,?,?,?,?,?)",
+                (r[c["autopay_id"]], None, r[c["subject"]], r[c["visit"]], r[c["date"]],
+                 float(r[c["amount"]]), r.get(c.get("status", ""))))
 
 
 # ---------------------------------------------------------------- bank feed + portal registers
@@ -191,21 +208,19 @@ def load_bank(conn):
 
 
 def load_registers(conn):
-    lr = DATA_DIR / "ledger_run_payment_register.csv"
-    if lr.exists():
-        for r in _read_csv(lr):
+    """Generic portal bill-pay register loader driven by config.PORTAL_ADAPTERS."""
+    for ad in config.PORTAL_ADAPTERS:
+        path = DATA_DIR / ad["file"]
+        if not path.exists():
+            continue
+        c = ad["cols"]
+        for r in _read_csv(path):
+            method = ad["method_const"] if "method_const" in ad else r.get(c.get("method", ""))
             conn.execute(
                 "INSERT INTO portal_register(portal,reference,posted_date,payor,method,amount,study_id)"
                 " VALUES(?,?,?,?,?,?,?)",
-                ("Ledger Run", r["Reference"], r["PostedDate"], r["Payor"], r["Method"],
-                 float(r["Amount"]), None))
-    rp = DATA_DIR / "ramp_bill_pay_register.csv"
-    if rp.exists():
-        for r in _read_csv(rp):
-            conn.execute(
-                "INSERT INTO portal_register(portal,reference,posted_date,payor,method,amount,study_id)"
-                " VALUES(?,?,?,?,?,?,?)",
-                ("Ramp", r["RampRef"], r["Date"], r["Vendor"], "ACH", float(r["Amount"]), None))
+                (ad["portal"], r[c["reference"]], r[c["posted_date"]], r[c["payor"]],
+                 method, float(r[c["amount"]]), None))
 
 
 # ---------------------------------------------------------------- comms (email / slack)
